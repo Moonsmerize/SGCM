@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SGCM{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/gh/Moonsmerize/css@main/styles1.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    </head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="/" class="logo-link"> SGCM</a>
+            <nav class="main-nav">
+                <a href="/medicos">Médicos</a>
+                <a href="/pacientes">Pacientes</a>
+                <a href="/citas">Citas</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>Valida esta página:</p>
+            <a href="https://validator.w3.org/check?uri=referer" target="_blank" rel="noopener noreferrer">
+                <img src="https://www.w3.org/Icons/valid-html401" alt="HTML Válido" height="31" width="88">
+            </a>
+            <a href="https://jigsaw.w3.org/css-validator/check/referer" target="_blank" rel="noopener noreferrer">
+                <img src="https://jigsaw.w3.org/css-validator/images/vcss" alt="CSS Válido" height="31" width="88">
+            </a>
+        </div>
+    </footer>
+</body>
+</html>

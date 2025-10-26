@@ -1,0 +1,80 @@
+{% extends "layout.html" %}
+
+{% block title %}Gestión de Citas{% endblock %}
+
+{% block content %}
+     <h2>Formularios para Pacientes</h2>
+     <form action="/agregar-cita" method="POST">
+        <h2>Agendar Nueva Cita Médica</h2>
+
+        <div>
+            <label for="fecha">Fecha y Hora:</label>
+            <input type="datetime-local" id="fecha" name="fecha" required>
+        </div>
+        
+        <div>
+            <label for="id_paciente">ID del Paciente:</label>
+            <input type="number" id="id_paciente" name="id_paciente" placeholder="Ej: 115" required>
+        </div>
+        
+        <div>
+            <label for="id_medico">ID del Médico:</label>
+            <input type="number" id="id_medico" name="id_medico" placeholder="Ej: 48" required>
+        </div>
+        
+        <div>
+            <button type="submit">Agendar Cita</button>
+        </div>
+    </form>
+
+
+
+    <!-- formulario de modificaciones -->
+     <form action="/modificar-cita" method="POST">
+        <h2>Modificar Cita Médica</h2>
+
+        <input type="hidden" name="id_cita" value="901"> 
+        <div>
+            <label for="id_paciente">ID de la cita:</label>
+            <input type="number" id="id_cita" name="id_cita" value="115" required>
+        </div>
+        <div>
+            <label for="fecha">Fecha y Hora:</label>
+            <input type="datetime-local" id="fecha" name="fecha" value="2025-10-28T10:30" required>
+        </div>
+        
+        <div>
+            <label for="id_paciente">ID del Paciente:</label>
+            <input type="number" id="id_paciente" name="id_paciente" value="115" required>
+        </div>
+        
+        <div>
+            <label for="id_medico">ID del Médico:</label>
+            <input type="number" id="id_medico" name="id_medico" value="48" required>
+        </div>
+        
+        <div>
+            <button type="submit">Guardar Cambios</button>
+        </div>
+    </form>
+
+    <!-- formulario de eliminación -->
+
+     <form action="/borrar-cita-por-id" method="POST">
+        <h2>Cancelar Cita por ID</h2>
+        
+        <p style="text-align: center; color: #6c757d; margin-bottom: 25px;">
+            Introduce el ID único de la cita que deseas cancelar.
+            <br><strong>Esta acción es irreversible.</strong>
+        </p>
+        
+        <div>
+            <label for="id_cita">ID de la Cita:</label>
+            <input type="number" id="id_cita" name="id_cita" placeholder="Ej: 901" required>
+        </div>
+
+        <div>
+            <button type="submit" class="btn-eliminar">Sí, Cancelar Cita</button>
+        </div>
+    </form>
+{% endblock %}
